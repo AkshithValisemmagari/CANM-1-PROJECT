@@ -7,6 +7,7 @@
 
 ## Table of Contents
 
+
 - [How to Run](#how-to-run)
 - [Main Pipeline](#main-pipeline)
 - [Project Structure](#project-structure)
@@ -67,7 +68,6 @@ This will:
 
 ### 2. Generate Convergence Analysis Plots
 
-[#2-generate-convergence-analysis-plots](#2-generate-convergence-analysis-plots)
 
 Compile and run the convergence analysis binary (inside `convergence_analysis_for_roots/`), then run the plot script:
 
@@ -79,7 +79,6 @@ python3 conv_anal_secant_newton.py
 
 ### 3. Generate Chebyshev Comparison Plots
 
-[#3-generate-chebyshev-comparison-plots](#3-generate-chebyshev-comparison-plots)
 
 ```bash
 python3 compare_chebyshev.py        # run from inside cheby_comparision/
@@ -87,7 +86,6 @@ python3 compare_chebyshev.py        # run from inside cheby_comparision/
 
 ### 4. Generate Degree vs RMS Error Plot
 
-[#4-generate-degree-vs-rms-error-plot](#4-generate-degree-vs-rms-error-plot)
 
 ```bash
 python3 degree_vs_rms_plot.py       # run from inside degree_vs_rms/
@@ -97,7 +95,6 @@ python3 degree_vs_rms_plot.py       # run from inside degree_vs_rms/
 
 ## Main Pipeline
 
-[#main-pipeline](#main-pipeline)
 
 **File:** `main.cpp`
 
@@ -119,7 +116,6 @@ python3 degree_vs_rms_plot.py       # run from inside degree_vs_rms/
 
 ## Project Structure
 
-[#project-structure](#project-structure)
 
 ```
 .
@@ -149,11 +145,9 @@ python3 degree_vs_rms_plot.py       # run from inside degree_vs_rms/
 
 ## Core Components
 
-[#core-components](#core-components)
 
 ### Interpolation — Newton Divided Difference
 
-[#interpolation--newton-divided-difference](#interpolation--newton-divided-difference)
 
 **File:** `newton.h`
 
@@ -169,7 +163,6 @@ Constructs the interpolating polynomial of degree 24 through all 25 data points 
 
 ### Interpolation — Newton Forward Difference
 
-[#interpolation--newton-forward-difference](#interpolation--newton-forward-difference)
 
 **File:** `newton_forward_difference.cpp`
 
@@ -183,7 +176,6 @@ Specialized for equally spaced nodes. Computes forward differences and converts 
 
 ### Chebyshev Polynomial Approximation
 
-[#chebyshev-polynomial-approximation](#chebyshev-polynomial-approximation)
 
 All three methods approximate the data in a least-squares sense using degree `d = 12` (configurable in `main.cpp`), expressed in the Chebyshev basis `{T₀, T₁, ..., T_d}`.
 
@@ -236,7 +228,6 @@ Most numerically stable method. Decomposes `A = QR` via Householder reflections 
 
 ### Root Finding
 
-[#root-finding](#root-finding)
 
 **File:** `NR_Secant.h`
 
@@ -266,7 +257,6 @@ Applied to the **derivative polynomial `P′(x)`** to find its roots (extrema of
 
 ### Evaluation Utilities
 
-[#evaluation-utilities](#evaluation-utilities)
 
 **File:** `evaluate.h`
 
@@ -282,7 +272,6 @@ Used in `main.cpp` to generate the dense comparison grid (600 points) written to
 
 ### Shared Utilities
 
-[#shared-utilities](#shared-utilities)
 
 **File:** `utils.h`
 
@@ -297,7 +286,6 @@ Used in `main.cpp` to generate the dense comparison grid (600 points) written to
 
 ## Visualisation Scripts
 
-[#visualisation-scripts](#visualisation-scripts)
 
 ### `interpolation_gradient.py`
 
@@ -331,11 +319,9 @@ Reads `degree{6,9,12,15,18,24}_sin.csv` from the `degree_vs_rms/` subfolder.
 
 ## Notes
 
-[#notes](#notes)
 
 ### Input Data Format
 
-[#input-data-format](#input-data-format)
 
 The input file is **hardcoded** as `data.csv` in `main.cpp`. To use a different dataset, update this line:
 
@@ -347,13 +333,11 @@ ifstream file("data.csv");
 
 ### Degree Selection
 
-[#degree-selection](#degree-selection)
 
 The Chebyshev approximation degree is set to `12` in `main.cpp`. Change the `degree` variable to experiment with other values. The `degree_vs_rms_plot.py` script studies degrees `{6, 9, 12, 15, 18, 24}`.
 
 ### Platform Note
 
-[#platform-note](#platform-note)
 
 `main.cpp` calls the Python visualisation script with a platform check:
 
@@ -369,7 +353,6 @@ Adjust the `#else` branch if you are on a non-Apple-Silicon Linux system (use `p
 
 ### Modularity
 
-[#modularity](#modularity)
 
 All numerical methods are self-contained header files and can be used independently:
 
