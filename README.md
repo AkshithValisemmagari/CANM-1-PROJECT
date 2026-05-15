@@ -24,7 +24,6 @@
 
 ## Overview
 
-[#overview](#overview)
 
 This project implements and compares multiple numerical methods for polynomial interpolation, least-squares approximation, and root finding, applied to the dataset `data.csv` (function: `sin(5x)` sampled at 25 equally spaced nodes on `[-1, 1]`).
 
@@ -40,11 +39,9 @@ This project implements and compares multiple numerical methods for polynomial i
 
 ## How to Run
 
-[#how-to-run](#how-to-run)
 
 ### 1. Compile & Run the Main Program
 
-[#1-compile--run-the-main-program](#1-compile--run-the-main-program)
 
 ```bash
 g++ -O2 -o main main.cpp
