@@ -4,9 +4,6 @@
 > **This README** → code structure, data flow, and how to run.
 
 ---
-
-## Table of Contents
-
 [#table-of-contents](#table-of-contents)
 
 - [How to Run](#how-to-run)
