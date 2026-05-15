@@ -4,7 +4,8 @@
 > **This README** → code structure, data flow, and how to run.
 
 ---
-[#table-of-contents](#table-of-contents)
+
+## Table of Contents
 
 - [How to Run](#how-to-run)
 - [Main Pipeline](#main-pipeline)
